@@ -322,8 +322,9 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
  <footer><span>EARTH ENERGY LAB</span><span>CLIMATE EDUCATION SIMULATOR · NOT AN OFFICIAL FORECAST</span></footer>
 </main>
 
-<script>
+
 const $=id=>document.getElementById(id);
+
 const actions=[
  {id:'transit',name:'대중교통 이용',desc:'승용차 이동 일부 대체',kg:42},
  {id:'power',name:'전기 절약',desc:'조명·대기전력 절감',kg:11},
@@ -331,97 +332,259 @@ const actions=[
  {id:'food',name:'음식물 쓰레기 줄이기',desc:'식품 폐기 감축',kg:5.5},
  {id:'renew',name:'재생에너지 이용',desc:'전력 사용 일부 전환',kg:26}
 ];
+
 const seasonBase=[
  {name:'봄',temp:13.2,humidity:57,wind:2.4},
  {name:'여름',temp:25.1,humidity:72,wind:1.8},
  {name:'가을',temp:14.8,humidity:60,wind:2.1},
  {name:'겨울',temp:.2,humidity:48,wind:3.2}
 ];
-const scenarios={low:{name:'SSP1-1.9',end:1.5,ppm:80},mid:{name:'SSP2-4.5',end:2.7,ppm:180},high:{name:'SSP5-8.5',end:4.4,ppm:330}};
+
+const scenarios={
+ low:{name:'SSP1-1.9',end:1.5,ppm:80},
+ mid:{name:'SSP2-4.5',end:2.7,ppm:180},
+ high:{name:'SSP5-8.5',end:4.4,ppm:330}
+};
+
+// IPCC AR6 TCRE 최선 추정값
+// 1000 GtCO2당 0.45°C
+const TCRE=0.45/1000;
+
 let scenario='mid',mode='future',playing=true;
 let selected=['transit','power'];
 
-function number(n){return Math.round(n).toLocaleString('ko-KR')}
+function number(n){
+ return Math.round(n).toLocaleString('ko-KR');
+}
+
 function renderActions(){
  $('actions').innerHTML=actions.map(a=>`
  <label class="action">
- <input type="checkbox" value="${a.id}" ${selected.includes(a.id)?'checked':''}>
- <span><b>${a.name}</b><small>${a.desc}</small></span>
+ <input type="checkbox" value="${a.id}"
+ ${selected.includes(a.id)?'checked':''}>
+ <span>
+  <b>${a.name}</b>
+  <small>${a.desc}</small>
+ </span>
  </label>`).join('');
+
  $('actions').querySelectorAll('input').forEach(input=>{
   input.addEventListener('change',()=>{
-   selected=[...$('actions').querySelectorAll('input:checked')].map(x=>x.value);
+   selected=[...$('actions').querySelectorAll('input:checked')]
+    .map(x=>x.value);
    update();
   });
  });
 }
+
 function renderQuick(){
  [1,100,1000,10000,100000,1000000].forEach(n=>{
-  const b=document.createElement('button');b.textContent=number(n);
-  b.onclick=()=>{$('people').value=n;update()};
+  const b=document.createElement('button');
+  b.textContent=number(n);
+  b.onclick=()=>{
+   $('people').value=n;
+   update();
+  };
   $('quick').appendChild(b);
  });
+
+ [1000000,10000000,100000000,1000000000,
+  4000000000,8000000000].forEach(n=>{
+  const b=document.createElement('button');
+  b.textContent=n>=1000000000?
+   (n/1000000000)+'억':' '+number(n/10000)+'만';
+  b.onclick=()=>{
+   $('globalPeople').value=n;
+   update();
+  };
+  $('globalQuick').appendChild(b);
+ });
 }
+
 function values(){
  const year=+$('year').value;
  const progress=(year-2026)/74;
  const region=$('region').value;
+
  const offset=region==='제주특별자치도'?.6:
   region==='강원특별자치도'?.2:
   region==='부산광역시'?.3:0;
+
  const warming=progress*scenarios[scenario].end;
  const ppm=420+progress*scenarios[scenario].ppm;
  const gas=+$('gas').value;
  const labWarming=Math.max(0,(gas-280)/720*2.2);
- return {year,progress,region,offset,warming,ppm,gas,labWarming};
+
+ const people=Math.max(1,Math.min(1000000,
+  +$('people').value||1));
+
+ const globalPeople=Math.max(1,Math.min(8000000000,
+  +$('globalPeople').value||1));
+
+ const chosen=actions.filter(a=>selected.includes(a.id));
+ const perPerson=chosen.reduce((sum,a)=>sum+a.kg,0);
+
+ // 지역 실천 효과
+ const localAnnualKg=perPerson*people;
+
+ // 전 세계 실천 효과
+ const globalAnnualKg=perPerson*globalPeople;
+ const globalAnnualGt=globalAnnualKg/1e12;
+
+ // 2026년부터 선택 연도까지 지속한 것으로 가정
+ const elapsed=year-2026;
+ const cumulativeGt=globalAnnualGt*elapsed;
+
+ // 누적 감축량에 따른 교육용 온도 변화 추정
+ const tempSaved=cumulativeGt*TCRE;
+
+ const adjustedWarming=Math.max(0,warming-tempSaved);
+
+ return {
+  year,progress,region,offset,warming,ppm,gas,labWarming,
+  people,globalPeople,perPerson,localAnnualKg,
+  globalAnnualGt,cumulativeGt,tempSaved,adjustedWarming
+ };
 }
+
+function delayText(threshold,v){
+ const baseEnd=scenarios[scenario].end;
+ const baseRate=baseEnd/74;
+ const reducedRate=baseRate-v.globalAnnualGt*TCRE;
+
+ // 해당 시나리오에서 기준 온도에 도달하지 않는 경우
+ if(baseEnd<threshold) return '2100년까지 미도달';
+
+ const baseYear=2026+threshold/baseRate;
+
+ // 실천 후 2100년까지 기준 온도에 도달하지 않는 경우
+ if(reducedRate<=0 ||
+    2026+74*reducedRate<threshold){
+  return '2100년 이후';
+ }
+
+ const adjustedYear=2026+threshold/reducedRate;
+ const delay=Math.max(0,adjustedYear-baseYear);
+
+ return delay.toFixed(2)+'년';
+}
+
 function renderChart(v){
  const W=650,H=190,L=42,R=12,T=12,B=27;
+
  const x=y=>L+(y-2026)/74*(W-L-R);
  const yy=n=>H-B-n/5.5*(H-T-B);
- const path=(end)=>Array.from({length:30},(_,i)=>{
-  const yr=2026+i*74/29;
-  const val=(yr-2026)/74*end;
-  return (i?'L':'M')+x(yr).toFixed(1)+','+yy(val).toFixed(1);
- }).join(' ');
+
+ function path(end,adjusted=false){
+  return Array.from({length:30},(_,i)=>{
+   const yr=2026+i*74/29;
+   const elapsed=yr-2026;
+   const base=(elapsed/74)*end;
+
+   const saved=adjusted?
+    v.globalAnnualGt*elapsed*TCRE:0;
+
+   const val=Math.max(0,base-saved);
+
+   return (i?'L':'M')+
+    x(yr).toFixed(1)+','+
+    yy(val).toFixed(1);
+  }).join(' ');
+ }
+
  const grid=[0,1,2,3,4,5].map(n=>`
- <line x1="${L}" x2="${W-R}" y1="${yy(n)}" y2="${yy(n)}" stroke="#294353" stroke-dasharray="3 5"/>
- <text x="${L-9}" y="${yy(n)+3}" text-anchor="end">${n}°</text>`).join('');
+ <line x1="${L}" x2="${W-R}"
+ y1="${yy(n)}" y2="${yy(n)}"
+ stroke="#294353" stroke-dasharray="3 5"/>
+ <text x="${L-9}" y="${yy(n)+3}"
+ text-anchor="end">${n}°</text>`).join('');
+
  const years=[2026,2040,2060,2080,2100].map(y=>`
- <text x="${x(y)}" y="${H-7}" text-anchor="middle">${y}</text>`).join('');
- $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+ <text x="${x(y)}" y="${H-7}"
+ text-anchor="middle">${y}</text>`).join('');
+
+ const low=path(1.5,scenario==='low');
+ const mid=path(2.7,scenario==='mid');
+ const high=path(4.4,scenario==='high');
+
+ const currentValue=Math.max(
+  0,v.progress*scenarios[scenario].end-
+  v.globalAnnualGt*(v.year-2026)*TCRE
+ );
+
+ $('chart').innerHTML=`
+ <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
  ${grid}${years}
- <path d="${path(1.5)}" fill="none" stroke="#64d6bd" stroke-width="2.5"/>
- <path d="${path(2.7)}" fill="none" stroke="#6bc7f2" stroke-width="2.5"/>
- <path d="${path(4.4)}" fill="none" stroke="#f3ad67" stroke-width="2.5"/>
- <line x1="${x(v.year)}" x2="${x(v.year)}" y1="${T}" y2="${H-B}" stroke="#ffffff88" stroke-dasharray="4 4"/>
- <circle cx="${x(v.year)}" cy="${yy(v.progress*scenarios[scenario].end)}" r="5" fill="#fff" stroke="#6bc7f2" stroke-width="2"/>
+
+ <path d="${low}" fill="none"
+ stroke="#64d6bd" stroke-width="2.5"/>
+
+ <path d="${mid}" fill="none"
+ stroke="#6bc7f2" stroke-width="2.5"/>
+
+ <path d="${high}" fill="none"
+ stroke="#f3ad67" stroke-width="2.5"/>
+
+ <line x1="${x(v.year)}" x2="${x(v.year)}"
+ y1="${T}" y2="${H-B}"
+ stroke="#ffffff88" stroke-dasharray="4 4"/>
+
+ <circle cx="${x(v.year)}"
+ cy="${yy(currentValue)}" r="5"
+ fill="#fff" stroke="#6bc7f2" stroke-width="2"/>
  </svg>`;
 }
+
 function update(){
  const v=values();
- const people=Math.max(1,Math.min(1000000,+$('people').value||1));
- $('people').value=people;
- $('peopleNumber').value=people;
- $('peopleText').textContent=number(people)+'명';
- $('yearText').textContent=v.year+'년';
- $('regionTitle').innerHTML=v.region+' <span>선택 지역</span>';
- $('scenarioText').textContent=scenarios[scenario].name+' · '+v.region;
 
- const currentWarming=mode==='lab'?v.labWarming:v.warming;
+ $('people').value=v.people;
+ $('peopleNumber').value=v.people;
+ $('peopleText').textContent=number(v.people)+'명';
+
+ $('globalPeople').value=v.globalPeople;
+ $('globalPeopleNumber').value=v.globalPeople;
+ $('globalPeopleText').textContent=
+  number(v.globalPeople)+'명';
+
+ $('yearText').textContent=v.year+'년';
+ $('regionTitle').innerHTML=
+  v.region+' <span>선택 지역</span>';
+
+ $('scenarioText').textContent=
+  scenarios[scenario].name+' · '+v.region;
+
+ const currentWarming=mode==='lab'?
+  v.labWarming:v.adjustedWarming;
+
  const currentPPM=mode==='lab'?v.gas:v.ppm;
- $('mainLabel').textContent=mode==='lab'?'실험 농도':'선택 연도';
- $('mainValue').textContent=mode==='lab'?v.gas+' ppm':v.year+'년';
- $('ppm').innerHTML=number(currentPPM)+' <em>ppm</em>';
- $('warming').innerHTML='+'+currentWarming.toFixed(2)+'<em>°C</em>';
- $('atmos').style.boxShadow=`0 0 ${18+currentPPM/20}px #3ed9d588,inset 0 0 20px #3ed9d555`;
- $('atmos').style.borderWidth=(1+currentPPM/500)+'px';
+
+ $('mainLabel').textContent=
+  mode==='lab'?'실험 농도':'선택 연도';
+
+ $('mainValue').textContent=
+  mode==='lab'?v.gas+' ppm':v.year+'년';
+
+ $('ppm').innerHTML=
+  number(currentPPM)+' <em>ppm</em>';
+
+ $('warming').innerHTML=
+  '+'+currentWarming.toFixed(4)+'<em>°C</em>';
+
+ $('atmos').style.boxShadow=
+  `0 0 ${18+currentPPM/20}px #3ed9d588,
+   inset 0 0 20px #3ed9d555`;
+
+ $('atmos').style.borderWidth=
+  (1+currentPPM/500)+'px';
 
  $('labControls').hidden=mode!=='lab';
+
  $('gasText').textContent=v.gas+' ppm';
+
  $('simNote').textContent=mode==='lab'
  ?'ⓘ 실험실은 온실가스 농도에 따른 반응을 단순화한 교육용 모델입니다. 실제 기후예측이 아닙니다.'
- :'ⓘ 시나리오 기반 교육용 단순화 모델입니다. 공식 연도별 농도 관측값이 아닙니다.';
+ :'ⓘ 전 세계 감축량을 누적해 반영한 교육용 추정 모델입니다. 공식 기후 전망이 아닙니다.';
 
  const climate=seasonBase.map((s,i)=>{
   const seasonal=(i===1?1.15:.85);
@@ -429,63 +592,150 @@ function update(){
   const feel=i===1?temp+s.humidity*.025:temp-s.wind*.65;
   return {...s,temp,feel};
  });
+
  $('seasons').innerHTML=climate.map((s,i)=>`
  <div class="season">
- <div class="season-head"><b>${s.name}</b><small>${['MAR—MAY','JUN—AUG','SEP—NOV','DEC—FEB'][i]}</small></div>
- <div class="metrics">
- <div><small>평균기온</small><strong>${s.temp.toFixed(1)}°</strong></div>
- <div><small>체감 관련 참고값*</small><strong>${s.feel.toFixed(1)}°</strong></div>
+ <div class="season-head">
+  <b>${s.name}</b>
+  <small>${['MAR—MAY','JUN—AUG',
+   'SEP—NOV','DEC—FEB'][i]}</small>
  </div>
- <div class="meter"><i style="width:${Math.max(10,Math.min(100,(s.temp+5)*2.3))}%"></i></div>
+ <div class="metrics">
+  <div>
+   <small>평균기온</small>
+   <strong>${s.temp.toFixed(2)}°</strong>
+  </div>
+  <div>
+   <small>체감 관련 참고값*</small>
+   <strong>${s.feel.toFixed(2)}°</strong>
+  </div>
+ </div>
+ <div class="meter">
+  <i style="width:${Math.max(10,
+   Math.min(100,(s.temp+5)*2.3))}%"></i>
+ </div>
  </div>`).join('');
 
- const chosen=actions.filter(a=>selected.includes(a.id));
- const perPerson=chosen.reduce((sum,a)=>sum+a.kg,0);
- const total=perPerson*people;
- $('impactTotal').textContent=(total/1000).toLocaleString('ko-KR',{maximumFractionDigits:2})+' tCO₂e';
- $('impactPeople').textContent=number(people)+'명 기준 · 예시 계수';
- $('total').innerHTML=(total/1000).toLocaleString('ko-KR',{maximumFractionDigits:2})+'<small> tCO₂e / 년</small>';
+ // 지역 참여 효과
+ const localTotal=v.localAnnualKg;
 
- $('actionResults').innerHTML=chosen.length?chosen.map(a=>`
- <div class="barrow">
- <span>${a.name}</span>
- <div class="barline"><i style="width:${a.kg/Math.max(1,perPerson)*100}%"></i></div>
- <strong>${number(a.kg*people)} kg</strong>
- </div>`).join():'<div class="note">선택된 행동이 없습니다. 왼쪽에서 실천 행동을 선택하세요.</div>';
+ $('impactTotal').textContent=
+  (localTotal/1000).toLocaleString('ko-KR',
+  {maximumFractionDigits:2})+' tCO₂e';
+
+ $('impactPeople').textContent=
+  number(v.people)+'명 기준 · 예시 계수';
+
+ $('total').innerHTML=
+  (localTotal/1000).toLocaleString('ko-KR',
+  {maximumFractionDigits:2})+
+  '<small> tCO₂e / 년</small>';
+
+ const chosen=actions.filter(a=>selected.includes(a.id));
+
+ $('actionResults').innerHTML=chosen.length?
+  chosen.map(a=>`
+  <div class="barrow">
+   <span>${a.name}</span>
+   <div class="barline">
+    <i style="width:${a.kg/
+     Math.max(1,v.perPerson)*100}%"></i>
+   </div>
+   <strong>${number(a.kg*v.people)} kg</strong>
+  </div>`).join('')
+  :'<div class="note">선택된 행동이 없습니다. 왼쪽에서 실천 행동을 선택하세요.</div>';
+
+ // 전 세계 확산 효과
+ $('globalAnnual').textContent=
+  v.globalAnnualGt.toFixed(6)+' Gt';
+
+ $('globalCumulative').textContent=
+  v.cumulativeGt.toFixed(6)+' Gt';
+
+ $('tempSaved').textContent=
+  v.tempSaved.toFixed(4)+'°C';
+
+ $('delay15').textContent=delayText(1.5,v);
+ $('delay20').textContent=delayText(2,v);
 
  renderChart(v);
 }
+
 function resetAll(){
- $('year').value=2050;$('region').value='서울특별시';
- $('people').value=10000;$('gas').value=420;
- scenario='mid';mode='future';selected=['transit','power'];
- document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('active',b.dataset.s===scenario));
- document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
- renderActions();update();
+ $('year').value=2050;
+ $('region').value='서울특별시';
+ $('people').value=10000;
+ $('globalPeople').value=100000000;
+ $('gas').value=420;
+
+ scenario='mid';
+ mode='future';
+ selected=['transit','power'];
+
+ document.querySelectorAll('[data-s]').forEach(b=>
+  b.classList.toggle('active',b.dataset.s===scenario));
+
+ document.querySelectorAll('[data-mode]').forEach(b=>
+  b.classList.toggle('active',b.dataset.mode===mode));
+
+ renderActions();
+ update();
 }
+
 $('year').addEventListener('input',update);
 $('region').addEventListener('change',update);
+
 $('people').addEventListener('input',update);
+
 $('peopleNumber').addEventListener('input',()=>{
- $('people').value=Math.max(1,Math.min(1000000,+$('peopleNumber').value||1));update();
+ $('people').value=Math.max(1,
+  Math.min(1000000,+$('peopleNumber').value||1));
+ update();
 });
+
+$('globalPeople').addEventListener('input',update);
+
+$('globalPeopleNumber').addEventListener('input',()=>{
+ $('globalPeople').value=Math.max(1,
+  Math.min(8000000000,+$('globalPeopleNumber').value||1));
+ update();
+});
+
 $('gas').addEventListener('input',update);
-document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{
- scenario=b.dataset.s;
- document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('active',x===b));
- update();
-}));
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
- mode=b.dataset.mode;
- document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));
- update();
-}));
+
+document.querySelectorAll('[data-s]').forEach(b=>
+ b.addEventListener('click',()=>{
+  scenario=b.dataset.s;
+
+  document.querySelectorAll('[data-s]').forEach(x=>
+   x.classList.toggle('active',x===b));
+
+  update();
+ }));
+
+document.querySelectorAll('[data-mode]').forEach(b=>
+ b.addEventListener('click',()=>{
+  mode=b.dataset.mode;
+
+  document.querySelectorAll('[data-mode]').forEach(x=>
+   x.classList.toggle('active',x===b));
+
+  update();
+ }));
+
 $('play').addEventListener('click',()=>{
  playing=!playing;
- $('play').textContent=playing?'Ⅱ 애니메이션 일시정지':'▶ 애니메이션 재생';
- document.querySelectorAll('.molecule').forEach(x=>x.style.animationPlayState=playing?'running':'paused');
+
+ $('play').textContent=playing?
+  'Ⅱ 애니메이션 일시정지':'▶ 애니메이션 재생';
+
+ document.querySelectorAll('.molecule').forEach(x=>
+  x.style.animationPlayState=playing?'running':'paused');
 });
-renderActions();renderQuick();update();
-</script>
+
+renderActions();
+renderQuick();
+update();
+
 </body>
 </html>
