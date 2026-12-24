@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -9,737 +8,303 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg:#06121e; --panel:#0c2030; --line:#254356;
-  --cyan:#67d9d2; --green:#80e0b5; --muted:#819aaa;
-  --text:#e7f2f7; --orange:#f2aa76;
+  --bg:#080f1b; --panel:#111e30; --panel2:#17263a;
+  --line:#263950; --text:#edf5ff; --muted:#8da2bb;
+  --cyan:#58d9e8; --green:#83e0ad; --orange:#ffb66d;
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,#153449,var(--bg) 65%);color:var(--text);font-family:'Noto Sans KR',sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:#06121eaa}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{border:1px solid #398c92;color:var(--cyan);padding:9px;font-size:22px}
-.brand strong{font:600 13px 'IBM Plex Mono';letter-spacing:2px;color:#c9f8f0}
-.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.status{font:10px 'IBM Plex Mono';color:var(--green)}
-.status:before{content:"●";margin-right:8px}
-main{max-width:1500px;margin:auto;padding:26px 24px 40px}
-.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
-.eyebrow{font:10px 'IBM Plex Mono';letter-spacing:2px;color:var(--cyan)}
-h1{font-size:clamp(27px,4vw,42px);line-height:1.25;margin:10px 0}
-h1 span{color:var(--cyan)}
-.intro p{font-size:12px;color:var(--muted);margin:0}
-.reset{background:#102c3d;border:1px solid var(--line);color:#b8d8df;padding:9px 13px;font-size:11px}
-.layout{display:grid;grid-template-columns:245px minmax(350px,1fr) 260px;gap:13px;align-items:start}
-.panel{background:linear-gradient(145deg,#102536,#091a28);border:1px solid var(--line);padding:15px;min-width:0}
-.heading{display:flex;align-items:center;gap:8px;margin-bottom:15px}
-.heading b{font-size:12px}
-.heading small{margin-left:auto;font:9px 'IBM Plex Mono';color:#7392a5}
-.heading .ico{color:var(--cyan)}
-.field{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#a8bfcb;margin:15px 0 8px}
-.field strong{color:var(--cyan);font:600 11px 'IBM Plex Mono'}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif}
+header{padding:24px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-family:'IBM Plex Mono';font-weight:600;letter-spacing:2px;color:var(--cyan);font-size:15px}
+.status{font-size:11px;color:var(--green);border:1px solid #315e50;padding:6px 10px;border-radius:20px}
+main{max-width:1180px;margin:auto;padding:35px 22px 70px}
+.eyebrow{font:11px 'IBM Plex Mono';letter-spacing:2px;color:var(--cyan)}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:13px 0}
+.intro{color:var(--muted);line-height:1.8;font-size:14px;max-width:700px}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:28px 0}
+nav a{color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:9px 13px;border-radius:6px;font-size:12px}
+nav a:hover{color:var(--cyan);border-color:var(--cyan)}
+.section{margin-top:38px;scroll-margin-top:20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+h2{font-size:20px;margin:0}
+.sub{font-size:12px;color:var(--muted);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.card h3{font-size:14px;margin:0 0 15px}
+.big{font:600 30px 'IBM Plex Mono';color:var(--cyan)}
+.unit{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:10px}
 input[type=range]{width:100%;accent-color:var(--cyan);cursor:pointer}
-.ends{display:flex;justify-content:space-between;font:9px 'IBM Plex Mono';color:#6e899b}
-select,.number{width:100%;padding:9px;background:#071a28;border:1px solid var(--line);color:var(--text);font-size:11px}
-.scenarios{display:flex;gap:4px}
-.scenarios button,.quick button{flex:1;background:#081a28;border:1px solid var(--line);color:#91a9b7;padding:8px 3px;font:9px 'IBM Plex Mono'}
-.scenarios button.active{border-color:var(--cyan);background:#12383e;color:#a3f2e4}
-hr{border:0;border-top:1px solid #20394a;margin:16px 0}
-.action{display:flex;align-items:center;gap:8px;padding:7px 0;cursor:pointer}
-.action input{accent-color:var(--cyan)}
-.action b{display:block;font-size:10px}
-.action small{display:block;color:#7891a0;font-size:9px;margin-top:2px}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:7px}
-.quick button{font-family:'Noto Sans KR';font-size:8px}
-.center{display:grid;gap:13px;min-width:0}
-.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:12px}
-.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:#829baa;padding:9px 12px;font-size:10px}
-.tabs button.active{color:var(--cyan);border-color:var(--cyan)}
-.stage{height:300px;position:relative;overflow:hidden;border:1px solid #24495b;background:radial-gradient(ellipse at center,#17435a,#081a2b 72%)}
-.gridbg{position:absolute;inset:0;background-image:linear-gradient(#4d809019 1px,transparent 1px),linear-gradient(90deg,#4d809019 1px,transparent 1px);background-size:25px 25px}
-.sun{position:absolute;left:12%;top:39%;width:48px;height:48px;border-radius:50%;background:#ffe3a1;box-shadow:0 0 22px #ffe3a1,0 0 65px #ffb74d88}
-.earth{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:135px;height:135px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6cc9d1,#17688d 55%,#06284b 85%);box-shadow:inset -20px -12px 24px #020c20,0 0 30px #54d6e488;z-index:3;overflow:hidden}
-.continent{position:absolute;background:#64b88c;filter:drop-shadow(0 0 3px #78dca0)}
-.c1{width:44px;height:59px;left:25px;top:20px;border-radius:45% 55% 35% 55%;transform:rotate(25deg)}
-.c2{width:34px;height:49px;left:76px;top:66px;border-radius:55% 40% 60% 35%;transform:rotate(-25deg)}
-.atmos{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:183px;height:183px;border:2px solid #5ce7df;border-radius:50%;box-shadow:0 0 35px #3ed9d588,inset 0 0 20px #3ed9d555;z-index:2;transition:all .4s}
-.orbit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px dashed #59c2c455;border-radius:50%;width:310px;height:230px}
-.ray{position:absolute;height:2px;transform-origin:left center;z-index:4}
-.solar{left:23%;top:47%;width:25%;background:#ffe49b;box-shadow:0 0 8px #ffe49b}
-.solar.two{top:59%;transform:rotate(-13deg)}
-.ir{left:55%;top:44%;width:25%;background:#ff9778;box-shadow:0 0 8px #ff9778}
-.ir.two{top:57%;transform:rotate(20deg);width:18%}
-.ir.three{left:45%;top:35%;transform:rotate(205deg);width:19%}
-.molecule{position:absolute;z-index:5;border:1px solid #e9a07888;background:#482d2b;color:#ffd0aa;padding:4px 6px;border-radius:12px;font:9px 'IBM Plex Mono';animation:float 3s ease-in-out infinite}
-.m1{left:40%;top:19%}.m2{left:69%;top:27%;animation-delay:-1s}.m3{left:65%;top:74%;animation-delay:-2s}
-@keyframes float{50%{transform:translateY(-8px)}}
-.tag{position:absolute;font:8px 'IBM Plex Mono';color:#d4c18f}
-.tag1{left:8%;top:25%}.tag2{right:5%;top:19%;color:#f2a58d}
-.stage-foot{position:absolute;bottom:10px;left:12px;color:#7e9cac;font:8px 'IBM Plex Mono';letter-spacing:1px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.stats div{padding:12px 8px;border-right:1px solid var(--line)}
-.stats div:last-child{border:0}
-.stats small{display:block;font-size:9px;color:var(--muted)}
-.stats strong{display:block;margin-top:5px;color:#d7f5ef;font:600 17px 'IBM Plex Mono'}
-.stats em{font-size:9px;color:#83b6bd;font-style:normal}
-.note{font-size:9px;color:#8099a9;line-height:1.6;padding:8px 0}
-.simfoot{display:flex;justify-content:space-between;align-items:center}
-.simfoot button,.lab button{background:#102d3e;border:1px solid var(--line);color:#b9dce1;padding:7px 10px;font-size:9px}
-.simfoot span{font:9px 'IBM Plex Mono';color:#7694a5}
-.lab{padding:10px 0}
-.chart{height:190px}
-.chart svg{width:100%;height:100%;overflow:visible}
-.chart text{fill:#829baa;font:10px 'IBM Plex Mono'}
-.climate h3{font-size:15px;margin:8px 0}
-.climate h3 span{color:var(--cyan);font-size:9px;font-weight:400}
-.season{border-top:1px solid #203a4a;padding:11px 0}
-.season-head{display:flex;justify-content:space-between}
-.season-head b{font-size:11px}
-.season-head small{font:8px 'IBM Plex Mono';color:#7995a7}
-.metrics{display:flex;gap:20px;margin:8px 0}
-.metrics small{display:block;color:#7893a4;font-size:9px}
-.metrics strong{display:block;color:#c3ede4;font:600 17px 'IBM Plex Mono';margin-top:3px}
-.meter{height:3px;background:#20394a}
-.meter i{display:block;height:3px;background:linear-gradient(90deg,#53c9c5,#e3bd79)}
-.impact{display:flex;gap:10px;align-items:center;border:1px solid #32615a;background:#0b302f66;padding:11px;margin-top:10px}
-.impact small{display:block;color:#89aa9e;font-size:8px}
-.impact strong{display:block;color:var(--green);font:600 15px 'IBM Plex Mono';margin:4px 0}
-.bottom{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}
-.total{font:600 29px 'IBM Plex Mono';color:var(--green);margin:10px 0}
-.total small{font:10px 'Noto Sans KR';color:#8ba9a8}
-.barrow{display:grid;grid-template-columns:125px 1fr 80px;gap:8px;align-items:center;margin:12px 0;font-size:9px;color:#abc1cb}
-.barline{height:5px;background:#20394a}
-.barline i{display:block;height:5px;background:linear-gradient(90deg,#45bcae,#8bdcb8)}
-.barrow strong{text-align:right;font:9px 'IBM Plex Mono';color:#9eddd0}
-.data p,.data li{font-size:9px;line-height:1.8;color:#8da6b5}
-.data ul{padding-left:17px}
-.data a{color:var(--cyan);text-decoration:none}
-footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:25px;color:#648398;font:9px 'IBM Plex Mono';letter-spacing:1px}
-@media(max-width:1050px){.layout{grid-template-columns:230px minmax(300px,1fr)}.climate{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px}.climate .heading,.climate h3,.climate>.note,.impact{grid-column:1/-1}}
-@media(max-width:700px){main{padding:20px 11px}.intro{align-items:start;gap:8px}.intro p{line-height:1.6}.reset{font-size:0}.layout{display:flex;flex-direction:column}.center{order:0;width:100%}.controls{order:1;width:100%}.climate{order:2;width:100%;display:block}.stage{height:265px}.earth{width:115px;height:115px}.atmos{width:160px;height:160px}.bottom{grid-template-columns:1fr}.stats strong{font-size:13px}.barrow{grid-template-columns:100px 1fr 65px}footer{font-size:8px;gap:10px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+input[type=number]{background:#0b1625;border:1px solid var(--line);border-radius:6px;padding:10px;color:white;width:100%;font:14px 'IBM Plex Mono'}
+.value-row{display:flex;justify-content:space-between;align-items:center;margin:13px 0 8px}
+.value{font:18px 'IBM Plex Mono';color:var(--cyan)}
+.energy{display:flex;gap:12px;align-items:center;margin:15px 0}
+.energy-name{width:110px;font-size:12px;color:var(--muted)}
+.track{height:10px;background:#26374b;border-radius:10px;flex:1;overflow:hidden}
+.fill{height:100%;border-radius:10px;transition:width .25s}
+.sun{background:#ffbd66}.earth{background:#58d9e8}.heat{background:#e58d79}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.metric{background:var(--panel2);padding:14px;border-radius:8px}
+.metric small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+.metric strong{font:600 18px 'IBM Plex Mono'}
+canvas{width:100%;height:240px;display:block}
+.chart-wrap{position:relative}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.action{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);padding:14px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.action input{accent-color:var(--green);margin-top:4px}
+.action b{font-size:12px;display:block;margin-bottom:4px}
+.action small{font-size:11px;color:var(--muted);line-height:1.5}
+button{border:0;background:var(--cyan);color:#07131e;padding:12px 17px;border-radius:6px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.result{background:linear-gradient(120deg,#132b39,#14283a);border:1px solid #315465}
+.result .big{color:var(--green)}
+.note{border-left:3px solid var(--orange);padding:10px 13px;background:#241f1b;color:#cdbca9;font-size:11px;line-height:1.7;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:25px 6%;color:var(--muted);font-size:11px;line-height:1.8}
+footer a{color:var(--cyan)}
+@media(max-width:700px){
+ header{padding:18px 5%}main{padding:28px 15px 50px}
+ .grid{grid-template-columns:1fr}.actions{grid-template-columns:1fr}
+ .metric-grid{grid-template-columns:1fr 1fr 1fr}
+ .card{padding:16px}.section-head{align-items:start;flex-direction:column}
+}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">
-  <div class="brand-icon">◎</div>
-  <div><strong>EARTH ENERGY LAB</strong><small>지구 열수지 · 기후 시뮬레이션 연구소</small></div>
- </div>
- <div class="status">SIMULATION ONLINE</div>
+  <div class="logo">EARTH ENERGY LAB</div>
+  <div class="status">● INTERACTIVE SIMULATION</div>
 </header>
 
 <main>
- <section class="intro">
-  <div>
-   <div class="eyebrow">CLIMATE SYSTEMS / INTERACTIVE LAB</div>
-   <h1>지구의 에너지 균형을<br><span>직접 실험하다.</span></h1>
-   <p>기후 시나리오와 온실효과를 조절하며 지구 시스템의 변화를 탐색하세요.</p>
-  </div>
-  <button class="reset" onclick="resetAll()">↺ 전체 초기화</button>
- </section>
+  <div class="eyebrow">CLIMATE · ENERGY BALANCE · FUTURE</div>
+  <h1>지구의 에너지 균형,<br>우리의 선택으로 바꾸다.</h1>
+  <p class="intro">지구는 태양 에너지를 흡수하고 우주로 에너지를 방출하며 균형을 유지합니다. 온실기체의 증가는 이 에너지 균형에 어떤 영향을 줄까요? 직접 조절하고 미래를 탐구해 보세요.</p>
 
- <section class="layout">
-  <aside class="panel controls">
-   <div class="heading"><span class="ico">◈</span><b>실험 조건</b><small>01 / INPUT</small></div>
+  <nav>
+    <a href="#greenhouse">01 온실효과</a>
+    <a href="#future">02 미래 기후</a>
+    <a href="#action">03 실천 시뮬레이션</a>
+  </nav>
 
-   <label class="field">미래 연도 <strong id="yearText">2050년</strong></label>
-   <input id="year" type="range" min="2026" max="2100" value="2050">
-   <div class="ends"><span>2026</span><span>2100</span></div>
-
-   <label class="field">배출 시나리오</label>
-   <div class="scenarios">
-    <button data-s="low">SSP1-1.9</button>
-    <button data-s="mid" class="active">SSP2-4.5</button>
-    <button data-s="high">SSP5-8.5</button>
-   </div>
-
-   <label class="field">분석 지역</label>
-   <select id="region">
-    <option>서울특별시</option><option>부산광역시</option>
-    <option>인천광역시</option><option>대구광역시</option>
-    <option>광주광역시</option><option>대전광역시</option>
-    <option>울산광역시</option><option>세종특별자치시</option>
-    <option>경기도</option><option>강원특별자치도</option>
-    <option>충청북도</option><option>충청남도</option>
-    <option>전북특별자치도</option><option>전라남도</option>
-    <option>경상북도</option><option>경상남도</option>
-    <option>제주특별자치도</option>
-   </select>
-
-   <hr>
-   <label class="field">환경 실천 행동 <span>복수 선택</span></label>
-   <div id="actions"></div>
-
-   <hr>
-   <label class="field">참여 인원 <strong id="peopleText">10,000명</strong></label>
-   <input id="people" type="range" min="1" max="1000000" value="10000">
-   <input id="peopleNumber" class="number" type="number" min="1" max="1000000" value="10000">
-   <div class="quick" id="quick"></div>
-    <hr>
-<label class="field">
- 전 세계 참여 인원
- <strong id="globalPeopleText">100,000,000명</strong>
-</label>
-<input id="globalPeople" type="range"
- min="1" max="8000000000" step="1000000" value="100000000">
-
-<input id="globalPeopleNumber" class="number"
- type="number" min="1" max="8000000000"
- value="100000000">
-
-<div class="quick" id="globalQuick"></div>
-  </aside>
-
-  <section class="center">
-   <div class="panel">
-    <div class="heading"><span class="ico">◉</span><b>지구 열수지 시뮬레이터</b><small>02 / CORE</small></div>
-    <div class="tabs">
-     <button class="active" data-mode="future">미래 기후 시나리오</button>
-     <button data-mode="lab">온실효과 실험실</button>
+  <section class="section" id="greenhouse">
+    <div class="section-head">
+      <div><div class="eyebrow">01 / GREENHOUSE EFFECT</div><h2>온실효과 시뮬레이션</h2><div class="sub">온실기체 농도를 조절해 지구 복사 에너지의 변화를 관찰하세요.</div></div>
     </div>
-
-    <div class="stage">
-     <div class="gridbg"></div><div class="sun"></div><div class="orbit"></div>
-     <div class="ray solar"></div><div class="ray solar two"></div>
-     <div class="ray ir"></div><div class="ray ir two"></div><div class="ray ir three"></div>
-     <div class="earth"><i class="continent c1"></i><i class="continent c2"></i></div>
-     <div class="atmos" id="atmos"></div>
-     <div class="molecule m1">CO₂</div><div class="molecule m2">CH₄</div><div class="molecule m3">CO₂</div>
-     <div class="tag tag1">SOLAR RADIATION</div>
-     <div class="tag tag2">OUTGOING INFRARED</div>
-     <div class="stage-foot">ATMOSPHERE / EARTH SYSTEM</div>
+    <div class="grid">
+      <div class="card">
+        <h3>온실기체 농도 조절</h3>
+        <div class="value-row"><label>상대적 온실기체 농도</label><span class="value" id="gasValue">50%</span></div>
+        <input type="range" id="gas" min="0" max="100" value="50">
+        <div class="muted">슬라이더를 오른쪽으로 움직이면 대기 중 온실기체가 증가하는 상황을 가정합니다.</div>
+        <div class="metric-grid">
+          <div class="metric"><small>복사 흡수율</small><strong id="absorb">50%</strong></div>
+          <div class="metric"><small>우주 방출 지수</small><strong id="escape">50</strong></div>
+          <div class="metric"><small>온실효과 수준</small><strong id="level">보통</strong></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>지구 열수지 개념도</h3>
+        <svg viewBox="0 0 500 245" width="100%" role="img" aria-label="태양 복사와 지구 복사, 온실기체의 흡수와 재방출 개념도">
+          <defs>
+            <marker id="arrY" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#ffbd66"/></marker>
+            <marker id="arrB" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#58d9e8"/></marker>
+            <marker id="arrR" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#e58d79"/></marker>
+          </defs>
+          <circle cx="65" cy="52" r="25" fill="#ffbd66"/>
+          <g stroke="#ffbd66" stroke-width="2"><path d="M65 13V3 M65 91V101 M26 52H15 M104 52H115 M38 25L30 17 M92 79L100 87 M92 25L100 17 M38 79L30 87"/></g>
+          <text x="65" y="95" fill="#ffbd66" text-anchor="middle" font-size="11">태양</text>
+          <path d="M105 52 Q175 65 220 145" stroke="#ffbd66" stroke-width="4" fill="none" marker-end="url(#arrY)"/>
+          <ellipse cx="260" cy="168" rx="95" ry="28" fill="#277d9b"/>
+          <path d="M165 168 Q260 75 355 168" fill="#225d7d" stroke="#58d9e8" stroke-width="2"/>
+          <path d="M170 160 Q260 100 350 160" stroke="#58d9e8" stroke-width="2" fill="none" opacity=".5"/>
+          <text x="260" y="174" fill="white" text-anchor="middle" font-size="13">지구</text>
+          <path d="M260 130 L260 35" stroke="#e58d79" stroke-width="4" fill="none" marker-end="url(#arrR)" id="outArrow"/>
+          <path d="M260 35 Q370 55 320 125" stroke="#e58d79" stroke-width="3" fill="none" marker-end="url(#arrR)" id="backArrow"/>
+          <text x="380" y="35" fill="#e58d79" font-size="11">우주로 방출</text>
+          <text x="380" y="110" fill="#e58d79" font-size="11">대기 흡수·재방출</text>
+          <path d="M320 125 Q300 145 280 140" stroke="#e58d79" stroke-width="3" fill="none" marker-end="url(#arrR)" id="downArrow"/>
+          <text x="260" y="226" fill="#8da2bb" text-anchor="middle" font-size="10">개념적 에너지 흐름 (실제 비율 축척 아님)</text>
+        </svg>
+        <div class="muted">태양의 단파복사는 지표에 흡수되고, 지표는 장파복사를 방출합니다. 온실기체는 일부 장파복사를 흡수한 뒤 여러 방향으로 재방출합니다.</div>
+      </div>
     </div>
-
-    <div class="stats">
-     <div><small id="mainLabel">선택 연도</small><strong id="mainValue">2050년</strong></div>
-     <div><small>대기 CO₂ 농도 · 예시</small><strong id="ppm">478 <em>ppm</em></strong></div>
-     <div><small>평균기온 변화 · 예시</small><strong id="warming">+0.87<em>°C</em></strong></div>
+    <div class="card" style="margin-top:15px">
+      <h3>에너지 흐름 지수</h3>
+      <div class="energy"><span class="energy-name">태양 복사 유입</span><div class="track"><div class="fill sun" style="width:100%"></div></div><b>100</b></div>
+      <div class="energy"><span class="energy-name">대기 흡수·재방출</span><div class="track"><div class="fill heat" id="heatBar" style="width:50%"></div></div><b id="heatNum">50</b></div>
+      <div class="energy"><span class="energy-name">우주 방출 지수</span><div class="track"><div class="fill earth" id="spaceBar" style="width:50%"></div></div><b id="spaceNum">50</b></div>
+      <div class="note">교육용 개념 모델입니다. 실제 지구의 에너지 수지는 반사율, 구름, 대기 순환 등 다양한 요인의 영향을 받으며, 위 지수는 실제 관측값이나 정밀한 복사량이 아닙니다.</div>
     </div>
-
-    <div id="labControls" class="lab" hidden>
-     <label class="field">온실가스 농도 직접 조절 <strong id="gasText">420 ppm</strong></label>
-     <input id="gas" type="range" min="280" max="1000" value="420">
-     <button onclick="document.getElementById('gas').value=420;update()">실험 초기화</button>
-    </div>
-
-    <div class="note" id="simNote">ⓘ 시나리오 기반 교육용 단순화 모델입니다. 공식 연도별 농도 관측값이 아닙니다.</div>
-    <div class="simfoot">
-     <button id="play">Ⅱ 애니메이션 일시정지</button>
-     <span id="scenarioText">SSP2-4.5 · 서울특별시</span>
-    </div>
-   </div>
-
-   <div class="panel">
-    <div class="heading"><span class="ico">⌁</span><b>미래 기온 변화 경로</b><small>03 / PROJECTION</small></div>
-    <div class="chart" id="chart"></div>
-    <div class="note">산업화 이전 대비 지구 평균기온 변화의 교육용 개념 그래프</div>
-   </div>
   </section>
 
-  <aside class="panel climate">
-   <div class="heading"><span class="ico">⌁</span><b>지역 기후 분석</b><small>04 / LOCAL</small></div>
-   <h3 id="regionTitle">서울특별시 <span>선택 지역</span></h3>
-   <div id="seasons"></div>
-   <div class="note">ⓘ 계절별 수치는 현재 교육용 예시값이며 공식 지역 기후 전망이 아닙니다.</div>
-   <div class="impact">
-    <div style="font-size:22px;color:var(--green)">♧</div>
-    <div><small>집단 실천 연간 예상 감축량</small><strong id="impactTotal">530 tCO₂e</strong><small id="impactPeople">10,000명 기준 · 예시 계수</small></div>
-   </div>
-  </aside>
- </section>
+  <section class="section" id="future">
+    <div class="section-head">
+      <div><div class="eyebrow">02 / FUTURE CLIMATE</div><h2>미래 기후 변화</h2><div class="sub">시간의 흐름에 따른 온난화 경향을 개념적으로 살펴봅니다.</div></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>미래 연도 선택</h3>
+        <div class="value-row"><label>확인할 연도</label><span class="value" id="yearValue">2050년</span></div>
+        <input type="range" id="year" min="2026" max="2050" value="2050">
+        <div class="metric-grid">
+          <div class="metric"><small>기준 연도</small><strong>2026</strong></div>
+          <div class="metric"><small>선택 연도</small><strong id="selectedYear">2050</strong></div>
+          <div class="metric"><small>온난화 경향</small><strong id="trend">증가</strong></div>
+        </div>
+        <p class="muted">아래 그래프는 온난화의 장기적 경향을 이해하기 위한 가상 예시입니다. 공식 기후 전망 수치가 아닙니다.</p>
+      </div>
+      <div class="card">
+        <h3>교육용 온난화 경향 그래프</h3>
+        <canvas id="climateChart" width="600" height="260"></canvas>
+        <div class="muted">세로축: 교육용 상대 지수 · 가로축: 연도</div>
+      </div>
+    </div>
+    <div class="note">지구 평균기온과 특정 지역의 여름 최고기온은 서로 다른 지표입니다. 이 프로토타입은 지역별 실제 기온이나 폭염 예측을 제공하지 않습니다.</div>
+  </section>
 
- <section class="bottom">
-  <div class="panel">
-   <div class="heading"><span class="ico">♧</span><b>집단 실천 효과</b><small>05 / IMPACT</small></div>
-   <div class="total" id="total">530.0<small> tCO₂e / 년</small></div>
-   <div class="note">모든 참여자가 선택한 행동을 같은 빈도로 실천한다고 가정한 예시값입니다.</div>
-   <div id="actionResults"></div>
-    <hr>
-<div class="heading">
- <span class="ico">◎</span>
- <b>전 세계 확산 효과</b>
- <small>GLOBAL IMPACT</small>
-</div>
-
-<div class="note">
- 전 세계 참여자가 선택한 행동을 매년 지속한다고 가정합니다.
-</div>
-
-<div class="barrow">
- <span>연간 감축량</span>
- <div></div>
- <strong id="globalAnnual">0 Gt</strong>
-</div>
-
-<div class="barrow">
- <span>누적 감축량</span>
- <div></div>
- <strong id="globalCumulative">0 Gt</strong>
-</div>
-
-<div class="impact">
- <div style="font-size:22px;color:var(--green)">🌍</div>
- <div>
-  <small>실천에 따른 예상 온난화 감소량</small>
-  <strong id="tempSaved">0.0000°C</strong>
-  <small>실천하지 않았을 때와 비교한 추정값</small>
- </div>
-</div>
-
-<div class="season">
- <div class="season-head">
-  <b>1.5℃ 도달 시점 지연</b>
-  <strong id="delay15">-</strong>
- </div>
-</div>
-
-<div class="season">
- <div class="season-head">
-  <b>2℃ 도달 시점 지연</b>
-  <strong id="delay20">-</strong>
- </div>
-</div>
-  </div>
-  <div class="panel data">
-   <div class="heading"><span class="ico">ⓘ</span><b>모델과 데이터 안내</b><small>06 / DATA</small></div>
-   <p>현재 버전은 화면과 상호작용을 검증하기 위한 <b>교육용 프로토타입</b>입니다.</p>
-   <ul>
-    <li>기온 시나리오는 IPCC AR6 장기 전망 범위를 참고한 단순화 예시입니다.</li>
-    <li>지역별 계절 기후값은 공식 전망자료가 아닌 임시 예시입니다.</li>
-    <li>행동별 감축량은 실제 배출계수 검증 전의 예시 가정입니다.</li>
-    <li>지역 실천 감축량과 전 세계 확산 감축량은 별도로 계산합니다.</li>
-<li>전 세계 감축량은 누적 감축량과 IPCC의 TCRE를 참고해 기온 변화에 단순 반영합니다.</li>
-<li>행동별 감축량은 검증 전의 예시 가정이며 실제 감축 실적이 아닙니다.</li>
-<li>기온 도달 지연 시점은 단순 선형 모델의 교육용 추정치입니다.</li>
-   </ul>
-   <div class="note">
-    참고 자료:
-    <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/" target="_blank">IPCC AR6</a> ·
-    <a href="https://www.weather.go.kr" target="_blank">기상청</a> ·
-    <a href="https://phet.colorado.edu/pr/simulations/greenhouse-effect" target="_blank">PhET 온실효과</a>
-   </div>
-  </div>
- </section>
- <footer><span>EARTH ENERGY LAB</span><span>CLIMATE EDUCATION SIMULATOR · NOT AN OFFICIAL FORECAST</span></footer>
+  <section class="section" id="action">
+    <div class="section-head">
+      <div><div class="eyebrow">03 / CLIMATE ACTION</div><h2>우리의 실천, 얼마나 달라질까?</h2><div class="sub">실천 방안과 참여 인원을 선택해 연간 온실가스 감축량을 계산하세요.</div></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>실천 방안 선택</h3>
+        <div class="actions">
+          <label class="action"><input type="checkbox" class="act" value="120"><span><b>대중교통 이용</b><small>자가용 대신 대중교통 이용<br>가정 감축량: 1인당 연 120kg CO₂e</small></span></label>
+          <label class="action"><input type="checkbox" class="act" value="45"><span><b>전기 절약</b><small>불필요한 전등·전자제품 끄기<br>가정 감축량: 1인당 연 45kg CO₂e</small></span></label>
+          <label class="action"><input type="checkbox" class="act" value="20"><span><b>다회용품 사용</b><small>일회용품 사용 줄이기<br>가정 감축량: 1인당 연 20kg CO₂e</small></span></label>
+          <label class="action"><input type="checkbox" class="act" value="30"><span><b>음식물 쓰레기 줄이기</b><small>먹을 만큼 구매하고 남기지 않기<br>가정 감축량: 1인당 연 30kg CO₂e</small></span></label>
+        </div>
+        <div style="margin-top:20px">
+          <label for="people">참여 인원</label>
+          <input type="number" id="people" min="1" max="100000" value="250">
+        </div>
+        <div style="margin-top:16px"><button id="reset">선택 초기화</button></div>
+      </div>
+      <div class="card result">
+        <h3>실천에 따른 예상 감축량</h3>
+        <div class="muted">연간 온실가스 감축 추정량</div>
+        <div class="big" id="reduction">0 kg</div>
+        <div class="metric-grid">
+          <div class="metric"><small>참여 인원</small><strong id="peopleOut">250명</strong></div>
+          <div class="metric"><small>1인당 감축량</small><strong id="perPerson">0 kg</strong></div>
+          <div class="metric"><small>연간 감축량</small><strong id="tonnes">0 t</strong></div>
+        </div>
+        <div style="margin-top:20px">
+          <h3>실천 효과</h3>
+          <div class="energy"><span class="energy-name">선택한 실천</span><div class="track"><div class="fill earth" id="actionBar" style="width:0%"></div></div><b id="actionCount">0개</b></div>
+          <p class="muted" id="actionText">실천 방안을 선택하면 예상 감축량이 계산됩니다.</p>
+        </div>
+        <div class="note">감축량은 행동별 가정값을 사용한 교육용 추정치입니다. 실제 감축량은 이동 거리, 기존 생활습관, 전력 배출계수 등에 따라 달라집니다. 행동 간 중복 효과가 있을 수 있습니다.</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:15px">
+      <h3>실천 전후의 의미</h3>
+      <div class="grid">
+        <div><div class="eyebrow">WITHOUT ACTION</div><h3 style="margin-top:8px">기존 배출 지속</h3><p class="muted">온실가스 배출이 계속되면 대기 중 온실기체 농도가 높아지는 방향으로 작용합니다.</p></div>
+        <div><div class="eyebrow">WITH ACTION</div><h3 style="margin-top:8px">배출량 감축</h3><p class="muted">실천 참여가 늘어날수록 가정한 활동에서 발생하는 온실가스 배출량을 줄일 수 있습니다.</p></div>
+      </div>
+      <p class="muted">소규모 집단의 실천만으로 지구 평균기온이 즉시 낮아지는 것은 아닙니다. 온실가스 감축은 전 세계적으로 장기간 누적될 때 미래 온난화의 정도를 완화하는 데 기여합니다.</p>
+    </div>
+  </section>
 </main>
 
+<footer>
+  EARTH ENERGY LAB · Educational Climate Simulation<br>
+  참고 자료:
+  <a href="https://climate.nasa.gov/" target="_blank">NASA Climate</a> ·
+  <a href="https://www.ipcc.ch/" target="_blank">IPCC</a> ·
+  <a href="https://www.weather.go.kr/" target="_blank">기상청</a> ·
+  <a href="https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_all.html" target="_blank">PhET Greenhouse Effect</a><br>
+  본 웹사이트의 시뮬레이션 수치 및 실천별 감축계수는 교육용 가정값이며 공식 전망·관측 자료가 아닙니다.
+</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-
-const actions=[
- {id:'transit',name:'대중교통 이용',desc:'승용차 이동 일부 대체',kg:42},
- {id:'power',name:'전기 절약',desc:'조명·대기전력 절감',kg:11},
- {id:'reuse',name:'일회용품 줄이기',desc:'일회용품 소비 감축',kg:3.5},
- {id:'food',name:'음식물 쓰레기 줄이기',desc:'식품 폐기 감축',kg:5.5},
- {id:'renew',name:'재생에너지 이용',desc:'전력 사용 일부 전환',kg:26}
-];
-
-const seasonBase=[
- {name:'봄',temp:13.2,humidity:57,wind:2.4},
- {name:'여름',temp:25.1,humidity:72,wind:1.8},
- {name:'가을',temp:14.8,humidity:60,wind:2.1},
- {name:'겨울',temp:.2,humidity:48,wind:3.2}
-];
-
-const scenarios={
- low:{name:'SSP1-1.9',end:1.5,ppm:80},
- mid:{name:'SSP2-4.5',end:2.7,ppm:180},
- high:{name:'SSP5-8.5',end:4.4,ppm:330}
-};
-
-// IPCC AR6 TCRE 최선 추정값
-// 1000 GtCO2당 0.45°C
-const TCRE=0.45/1000;
-
-let scenario='mid',mode='future',playing=true;
-let selected=['transit','power'];
-
-function number(n){
- return Math.round(n).toLocaleString('ko-KR');
+const gas=document.getElementById('gas');
+function updateGas(){
+  const v=Number(gas.value);
+  const absorbed=Math.round(15+v*.7);
+  const escaped=100-absorbed;
+  document.getElementById('gasValue').textContent=v+'%';
+  document.getElementById('absorb').textContent=absorbed+'%';
+  document.getElementById('escape').textContent=escaped;
+  document.getElementById('level').textContent=v<30?'낮음':v<70?'보통':'높음';
+  document.getElementById('heatBar').style.width=absorbed+'%';
+  document.getElementById('heatNum').textContent=absorbed;
+  document.getElementById('spaceBar').style.width=escaped+'%';
+  document.getElementById('spaceNum').textContent=escaped;
+  document.getElementById('backArrow').style.opacity=.2+v/125;
+  document.getElementById('downArrow').style.opacity=.2+v/125;
+  document.getElementById('outArrow').style.opacity=1-v/150;
 }
+gas.addEventListener('input',updateGas);
+updateGas();
 
-function renderActions(){
- $('actions').innerHTML=actions.map(a=>`
- <label class="action">
- <input type="checkbox" value="${a.id}"
- ${selected.includes(a.id)?'checked':''}>
- <span>
-  <b>${a.name}</b>
-  <small>${a.desc}</small>
- </span>
- </label>`).join('');
-
- $('actions').querySelectorAll('input').forEach(input=>{
-  input.addEventListener('change',()=>{
-   selected=[...$('actions').querySelectorAll('input:checked')]
-    .map(x=>x.value);
-   update();
-  });
- });
+const year=document.getElementById('year');
+const canvas=document.getElementById('climateChart');
+const ctx=canvas.getContext('2d');
+function drawChart(){
+  const selected=Number(year.value);
+  document.getElementById('yearValue').textContent=selected+'년';
+  document.getElementById('selectedYear').textContent=selected;
+  document.getElementById('trend').textContent=selected===2026?'기준': '증가';
+  const w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle='#263950';ctx.lineWidth=1;
+  for(let i=0;i<5;i++){
+    const y=25+i*48;
+    ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(w-15,y);ctx.stroke();
+  }
+  ctx.fillStyle='#8da2bb';ctx.font='12px sans-serif';
+  ['높음','','','','낮음'].forEach((t,i)=>ctx.fillText(t,5,29+i*48));
+  ctx.fillText('2026',40,h-8);ctx.fillText('2038',w/2-15,h-8);ctx.fillText('2050',w-55,h-8);
+  const pts=[];
+  for(let i=0;i<=24;i++){
+    const x=45+(w-70)*i/24;
+    const y=210-i*5.7;
+    pts.push([x,y]);
+  }
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));
+  ctx.strokeStyle='#58d9e8';ctx.lineWidth=3;ctx.stroke();
+  const idx=selected-2026;
+  const p=pts[idx];
+  ctx.beginPath();ctx.arc(p[0],p[1],7,0,Math.PI*2);
+  ctx.fillStyle='#83e0ad';ctx.fill();
+  ctx.fillStyle='#edf5ff';ctx.font='bold 13px sans-serif';
+  ctx.fillText(selected+'년',Math.min(p[0]-20,w-65),p[1]-16);
+  ctx.fillStyle='#8da2bb';ctx.font='11px sans-serif';
+  ctx.fillText('교육용 가상 경향 지수',45,15);
 }
+year.addEventListener('input',drawChart);
+drawChart();
 
-function renderQuick(){
- [1,100,1000,10000,100000,1000000].forEach(n=>{
-  const b=document.createElement('button');
-  b.textContent=number(n);
-  b.onclick=()=>{
-   $('people').value=n;
-   update();
-  };
-  $('quick').appendChild(b);
- });
-
- [1000000,10000000,100000000,1000000000,
-  4000000000,8000000000].forEach(n=>{
-  const b=document.createElement('button');
-  b.textContent=n>=1000000000?
-   (n/1000000000)+'억':' '+number(n/10000)+'만';
-  b.onclick=()=>{
-   $('globalPeople').value=n;
-   update();
-  };
-  $('globalQuick').appendChild(b);
- });
+const checks=[...document.querySelectorAll('.act')];
+const people=document.getElementById('people');
+function updateActions(){
+  const count=Math.max(1,Math.min(100000,Number(people.value)||1));
+  people.value=count;
+  const selected=checks.filter(c=>c.checked);
+  const per=selected.reduce((sum,c)=>sum+Number(c.value),0);
+  const total=per*count;
+  document.getElementById('reduction').textContent=total.toLocaleString('ko-KR')+' kg';
+  document.getElementById('peopleOut').textContent=count.toLocaleString('ko-KR')+'명';
+  document.getElementById('perPerson').textContent=per.toLocaleString('ko-KR')+' kg';
+  document.getElementById('tonnes').textContent=(total/1000).toLocaleString('ko-KR',{maximumFractionDigits:2})+' t';
+  document.getElementById('actionCount').textContent=selected.length+'개';
+  document.getElementById('actionBar').style.width=(selected.length/4*100)+'%';
+  document.getElementById('actionText').textContent=selected.length
+    ?count.toLocaleString('ko-KR')+'명이 선택한 실천을 1년간 수행한다고 가정하면 연간 약 '+(total/1000).toLocaleString('ko-KR',{maximumFractionDigits:2})+'톤의 CO₂e 감축 효과를 기대하는 계산입니다.'
+    :'실천 방안을 선택하면 예상 감축량이 계산됩니다.';
 }
-
-function values(){
- const year=+$('year').value;
- const progress=(year-2026)/74;
- const region=$('region').value;
-
- const offset=region==='제주특별자치도'?.6:
-  region==='강원특별자치도'?.2:
-  region==='부산광역시'?.3:0;
-
- const warming=progress*scenarios[scenario].end;
- const ppm=420+progress*scenarios[scenario].ppm;
- const gas=+$('gas').value;
- const labWarming=Math.max(0,(gas-280)/720*2.2);
-
- const people=Math.max(1,Math.min(1000000,
-  +$('people').value||1));
-
- const globalPeople=Math.max(1,Math.min(8000000000,
-  +$('globalPeople').value||1));
-
- const chosen=actions.filter(a=>selected.includes(a.id));
- const perPerson=chosen.reduce((sum,a)=>sum+a.kg,0);
-
- // 지역 실천 효과
- const localAnnualKg=perPerson*people;
-
- // 전 세계 실천 효과
- const globalAnnualKg=perPerson*globalPeople;
- const globalAnnualGt=globalAnnualKg/1e12;
-
- // 2026년부터 선택 연도까지 지속한 것으로 가정
- const elapsed=year-2026;
- const cumulativeGt=globalAnnualGt*elapsed;
-
- // 누적 감축량에 따른 교육용 온도 변화 추정
- const tempSaved=cumulativeGt*TCRE;
-
- const adjustedWarming=Math.max(0,warming-tempSaved);
-
- return {
-  year,progress,region,offset,warming,ppm,gas,labWarming,
-  people,globalPeople,perPerson,localAnnualKg,
-  globalAnnualGt,cumulativeGt,tempSaved,adjustedWarming
- };
-}
-
-function delayText(threshold,v){
- const baseEnd=scenarios[scenario].end;
- const baseRate=baseEnd/74;
- const reducedRate=baseRate-v.globalAnnualGt*TCRE;
-
- // 해당 시나리오에서 기준 온도에 도달하지 않는 경우
- if(baseEnd<threshold) return '2100년까지 미도달';
-
- const baseYear=2026+threshold/baseRate;
-
- // 실천 후 2100년까지 기준 온도에 도달하지 않는 경우
- if(reducedRate<=0 ||
-    2026+74*reducedRate<threshold){
-  return '2100년 이후';
- }
-
- const adjustedYear=2026+threshold/reducedRate;
- const delay=Math.max(0,adjustedYear-baseYear);
-
- return delay.toFixed(2)+'년';
-}
-
-function renderChart(v){
- const W=650,H=190,L=42,R=12,T=12,B=27;
-
- const x=y=>L+(y-2026)/74*(W-L-R);
- const yy=n=>H-B-n/5.5*(H-T-B);
-
- function path(end,adjusted=false){
-  return Array.from({length:30},(_,i)=>{
-   const yr=2026+i*74/29;
-   const elapsed=yr-2026;
-   const base=(elapsed/74)*end;
-
-   const saved=adjusted?
-    v.globalAnnualGt*elapsed*TCRE:0;
-
-   const val=Math.max(0,base-saved);
-
-   return (i?'L':'M')+
-    x(yr).toFixed(1)+','+
-    yy(val).toFixed(1);
-  }).join(' ');
- }
-
- const grid=[0,1,2,3,4,5].map(n=>`
- <line x1="${L}" x2="${W-R}"
- y1="${yy(n)}" y2="${yy(n)}"
- stroke="#294353" stroke-dasharray="3 5"/>
- <text x="${L-9}" y="${yy(n)+3}"
- text-anchor="end">${n}°</text>`).join('');
-
- const years=[2026,2040,2060,2080,2100].map(y=>`
- <text x="${x(y)}" y="${H-7}"
- text-anchor="middle">${y}</text>`).join('');
-
- const low=path(1.5,scenario==='low');
- const mid=path(2.7,scenario==='mid');
- const high=path(4.4,scenario==='high');
-
- const currentValue=Math.max(
-  0,v.progress*scenarios[scenario].end-
-  v.globalAnnualGt*(v.year-2026)*TCRE
- );
-
- $('chart').innerHTML=`
- <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
- ${grid}${years}
-
- <path d="${low}" fill="none"
- stroke="#64d6bd" stroke-width="2.5"/>
-
- <path d="${mid}" fill="none"
- stroke="#6bc7f2" stroke-width="2.5"/>
-
- <path d="${high}" fill="none"
- stroke="#f3ad67" stroke-width="2.5"/>
-
- <line x1="${x(v.year)}" x2="${x(v.year)}"
- y1="${T}" y2="${H-B}"
- stroke="#ffffff88" stroke-dasharray="4 4"/>
-
- <circle cx="${x(v.year)}"
- cy="${yy(currentValue)}" r="5"
- fill="#fff" stroke="#6bc7f2" stroke-width="2"/>
- </svg>`;
-}
-
-function update(){
- const v=values();
-
- $('people').value=v.people;
- $('peopleNumber').value=v.people;
- $('peopleText').textContent=number(v.people)+'명';
-
- $('globalPeople').value=v.globalPeople;
- $('globalPeopleNumber').value=v.globalPeople;
- $('globalPeopleText').textContent=
-  number(v.globalPeople)+'명';
-
- $('yearText').textContent=v.year+'년';
- $('regionTitle').innerHTML=
-  v.region+' <span>선택 지역</span>';
-
- $('scenarioText').textContent=
-  scenarios[scenario].name+' · '+v.region;
-
- const currentWarming=mode==='lab'?
-  v.labWarming:v.adjustedWarming;
-
- const currentPPM=mode==='lab'?v.gas:v.ppm;
-
- $('mainLabel').textContent=
-  mode==='lab'?'실험 농도':'선택 연도';
-
- $('mainValue').textContent=
-  mode==='lab'?v.gas+' ppm':v.year+'년';
-
- $('ppm').innerHTML=
-  number(currentPPM)+' <em>ppm</em>';
-
- $('warming').innerHTML=
-  '+'+currentWarming.toFixed(4)+'<em>°C</em>';
-
- $('atmos').style.boxShadow=
-  `0 0 ${18+currentPPM/20}px #3ed9d588,
-   inset 0 0 20px #3ed9d555`;
-
- $('atmos').style.borderWidth=
-  (1+currentPPM/500)+'px';
-
- $('labControls').hidden=mode!=='lab';
-
- $('gasText').textContent=v.gas+' ppm';
-
- $('simNote').textContent=mode==='lab'
- ?'ⓘ 실험실은 온실가스 농도에 따른 반응을 단순화한 교육용 모델입니다. 실제 기후예측이 아닙니다.'
- :'ⓘ 전 세계 감축량을 누적해 반영한 교육용 추정 모델입니다. 공식 기후 전망이 아닙니다.';
-
- const climate=seasonBase.map((s,i)=>{
-  const seasonal=(i===1?1.15:.85);
-  const temp=s.temp+currentWarming*seasonal+v.offset;
-  const feel=i===1?temp+s.humidity*.025:temp-s.wind*.65;
-  return {...s,temp,feel};
- });
-
- $('seasons').innerHTML=climate.map((s,i)=>`
- <div class="season">
- <div class="season-head">
-  <b>${s.name}</b>
-  <small>${['MAR—MAY','JUN—AUG',
-   'SEP—NOV','DEC—FEB'][i]}</small>
- </div>
- <div class="metrics">
-  <div>
-   <small>평균기온</small>
-   <strong>${s.temp.toFixed(2)}°</strong>
-  </div>
-  <div>
-   <small>체감 관련 참고값*</small>
-   <strong>${s.feel.toFixed(2)}°</strong>
-  </div>
- </div>
- <div class="meter">
-  <i style="width:${Math.max(10,
-   Math.min(100,(s.temp+5)*2.3))}%"></i>
- </div>
- </div>`).join('');
-
- // 지역 참여 효과
- const localTotal=v.localAnnualKg;
-
- $('impactTotal').textContent=
-  (localTotal/1000).toLocaleString('ko-KR',
-  {maximumFractionDigits:2})+' tCO₂e';
-
- $('impactPeople').textContent=
-  number(v.people)+'명 기준 · 예시 계수';
-
- $('total').innerHTML=
-  (localTotal/1000).toLocaleString('ko-KR',
-  {maximumFractionDigits:2})+
-  '<small> tCO₂e / 년</small>';
-
- const chosen=actions.filter(a=>selected.includes(a.id));
-
- $('actionResults').innerHTML=chosen.length?
-  chosen.map(a=>`
-  <div class="barrow">
-   <span>${a.name}</span>
-   <div class="barline">
-    <i style="width:${a.kg/
-     Math.max(1,v.perPerson)*100}%"></i>
-   </div>
-   <strong>${number(a.kg*v.people)} kg</strong>
-  </div>`).join('')
-  :'<div class="note">선택된 행동이 없습니다. 왼쪽에서 실천 행동을 선택하세요.</div>';
-
- // 전 세계 확산 효과
- $('globalAnnual').textContent=
-  v.globalAnnualGt.toFixed(6)+' Gt';
-
- $('globalCumulative').textContent=
-  v.cumulativeGt.toFixed(6)+' Gt';
-
- $('tempSaved').textContent=
-  v.tempSaved.toFixed(4)+'°C';
-
- $('delay15').textContent=delayText(1.5,v);
- $('delay20').textContent=delayText(2,v);
-
- renderChart(v);
-}
-
-function resetAll(){
- $('year').value=2050;
- $('region').value='서울특별시';
- $('people').value=10000;
- $('globalPeople').value=100000000;
- $('gas').value=420;
-
- scenario='mid';
- mode='future';
- selected=['transit','power'];
-
- document.querySelectorAll('[data-s]').forEach(b=>
-  b.classList.toggle('active',b.dataset.s===scenario));
-
- document.querySelectorAll('[data-mode]').forEach(b=>
-  b.classList.toggle('active',b.dataset.mode===mode));
-
- renderActions();
- update();
-}
-
-$('year').addEventListener('input',update);
-$('region').addEventListener('change',update);
-
-$('people').addEventListener('input',update);
-
-$('peopleNumber').addEventListener('input',()=>{
- $('people').value=Math.max(1,
-  Math.min(1000000,+$('peopleNumber').value||1));
- update();
+checks.forEach(c=>c.addEventListener('change',updateActions));
+people.addEventListener('input',updateActions);
+document.getElementById('reset').addEventListener('click',()=>{
+  checks.forEach(c=>c.checked=false);
+  people.value=250;
+  updateActions();
 });
-
-$('globalPeople').addEventListener('input',update);
-
-$('globalPeopleNumber').addEventListener('input',()=>{
- $('globalPeople').value=Math.max(1,
-  Math.min(8000000000,+$('globalPeopleNumber').value||1));
- update();
-});
-
-$('gas').addEventListener('input',update);
-
-document.querySelectorAll('[data-s]').forEach(b=>
- b.addEventListener('click',()=>{
-  scenario=b.dataset.s;
-
-  document.querySelectorAll('[data-s]').forEach(x=>
-   x.classList.toggle('active',x===b));
-
-  update();
- }));
-
-document.querySelectorAll('[data-mode]').forEach(b=>
- b.addEventListener('click',()=>{
-  mode=b.dataset.mode;
-
-  document.querySelectorAll('[data-mode]').forEach(x=>
-   x.classList.toggle('active',x===b));
-
-  update();
- }));
-
-$('play').addEventListener('click',()=>{
- playing=!playing;
-
- $('play').textContent=playing?
-  'Ⅱ 애니메이션 일시정지':'▶ 애니메이션 재생';
-
- document.querySelectorAll('.molecule').forEach(x=>
-  x.style.animationPlayState=playing?'running':'paused');
-});
-
-renderActions();
-renderQuick();
-update();
-
- </script>
+updateActions();
+</script>
 </body>
 </html>
